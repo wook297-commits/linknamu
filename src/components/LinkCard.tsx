@@ -21,7 +21,7 @@ export default function LinkCard({ link }: { link: LinkItem }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="block w-full rounded-xl border border-zinc-200 bg-white px-5 py-4 text-center font-medium text-zinc-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99]"
+      className="block w-full rounded-2xl border border-white/70 bg-white/45 px-6 py-4 text-center font-medium text-stone-800 shadow-lg shadow-orange-900/5 backdrop-blur-xl transition duration-300 hover:bg-white/60 hover:shadow-xl hover:shadow-orange-900/10 active:scale-[0.99]"
     >
       {link.title}
     </a>
