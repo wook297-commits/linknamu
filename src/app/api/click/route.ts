@@ -19,12 +19,14 @@ export async function POST(request: Request) {
 
   try {
     const db = await getDb();
-    await db.collection("clicks").updateOne(
+    // 증가 후의 문서를 받아 최신 클릭 수를 클라이언트에 돌려줍니다.
+    const doc = await db.collection("clicks").findOneAndUpdate(
       { linkId },
       { $inc: { count: 1 }, $set: { lastClickedAt: new Date() } },
-      { upsert: true },
+      { upsert: true, returnDocument: "after" },
     );
-    return NextResponse.json({ ok: true });
+    const count = typeof doc?.count === "number" ? doc.count : 0;
+    return NextResponse.json({ ok: true, count });
   } catch (error) {
     console.error("클릭 집계 실패:", error);
     return NextResponse.json({ error: "집계에 실패했습니다." }, { status: 500 });
